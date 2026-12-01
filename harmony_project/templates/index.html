@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гармония с собой — Управление тревогой</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Ссылка на файл page1.css через url_for -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+
+    <div class="site-container">
+        <!-- Верхняя навигационная панель -->
+        <header class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🌿</span> 
+                <span class="logo-text">Ментальный баланс | Пространство спокойствия</span>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('abtme') }}" class="card-btn">Обо мне</a>
+                <a href="#reviews">Отзывы</a>
+            </nav>
+        </header>
+
+        <!-- Основной контент (Hero-секция) -->
+        <main class="hero-section">
+            <div class="hero-left">
+                <div class="title-with-btn">
+                    <h1>Как жить в<br>гармонии с собой</h1>
+                    <!-- Кнопка НАЧАТЬ ведет на второй экран /second -->
+                    <a href="{{ url_for('second') }}" class="btn-start-pill">НАЧАТЬ</a>
+                </div>
+                
+                <p class="hero-subtitle">
+                    Практические инструменты, статьи и техники для бережного управления тревогой, снижения уровня стресса и возвращения в настоящий момент.
+                </p>
+            </div>
+
+            <div class="hero-right">
+                <div class="photo-box">
+                    <!-- Вставляем вашу акварельную иллюстрацию вместо слова УЮТ -->
+                    <img src="{{ url_for('static', filename='images/leyla.jpg') }}" alt="Уют и гармония" class="profile-photo">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Подключаем JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

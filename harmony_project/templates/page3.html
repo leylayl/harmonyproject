@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статьи — Гармония с собой</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='page3.css') }}">
+</head>
+<body>
+    <div class="page3-container">
+        <a href="{{ url_for('second') }}" class="back-button">← Назад</a>
+
+        <header class="page3-header">
+            <p class="eyebrow">Материалы</p>
+            <h1>Статьи о важном</h1>
+            <p>Небольшие материалы, которые помогают лучше понимать себя, тревогу и внутренний покой.</p>
+        </header>
+
+        <main class="articles-grid">
+            <article class="article-card">
+    <span class="article-tag">Психология</span>
+    <h2>Как появляется стресс?</h2>
+    <p>Когда наши ресурсы истощаются, а тревога становится постоянной.</p>
+    <a href="{{ url_for('articles1_4') }}" class="article-link">Читать →</a>
+</article>
+
+            <article class="article-card">
+    <span class="article-tag">Социальные сети</span>
+    <h2>Как социальные сети влияют на формирование личности подростка?</h2>
+    <a href="{{ url_for('articles1_3') }}" class="article-link">Читать →</a>
+</article>
+            
+           <article class="article-card">
+    <span class="article-tag">Осознанность</span>
+    <h2>Что такое осознанность простыми словами?</h2>
+    <p>Как вернуть внимание к настоящему и перестать жить в мыслях о плохом будущем.</p>
+    <a href="{{ url_for('articles1_5') }}" class="article-link">Читать →</a>
+</article>
+
+            
+            <article class="article-card">
+                <span class="article-tag">Переход</span>
+                <h2>Как справляться с неопределённостью?</h2>
+                <p>Почему неясность пугает и как научиться выдерживать её без постоянного контроля.</p>
+                <a href="{{ url_for('articles1_6') }}" class="article-link">Читать →</a>
+            </article>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Что тебе нужно сегодня?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='page2.css') }}">
+</head>
+<body>
+    <div class="page2-container">
+        <a href="{{ url_for('home') }}" class="back-button">← Назад</a>
+
+        <header class="page-header">
+            <h1>Что тебе нужно сегодня?</h1>
+            <p class="subtitle">Выбери то, что ближе тебе сейчас.</p>
+        </header>
+
+        <div class="cards-grid">
+            <div class="resource-card">
+                <div class="card-icon">🧪</div>
+                <h3>Тесты</h3>
+                <a href="#" class="card-btn">Пройти</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="card-icon">📖</div>
+                <h3>Статьи</h3>
+                <a href="{{ url_for('page3') }}" class="card-btn">Читать</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="card-icon">🌿</div>
+                <h3>Практики</h3>
+                <a href="{{ url_for('practics') }}" class="card-btn">Попробовать</a>
+            </div>
+        </div>
+
+        <section class="start-block">
+            <h3>С чего начать?</h3>
+            <ul class="materials-list">
+                <li>
+                    <span class="material-title">«Почему я тревожусь о будущем?»</span>
+                    <a href="{{ url_for('articles') }}" class="material-link">Читать →</a>
+                </li>
+                <li>
+                    <span class="material-title">«Что делать, если мысли не останавливаются?»</span>
+                    <a href="{{ url_for('stop_thoughts') }}" class="material-link">Читать →</a>
+                </li>
+                <li>
+                    <span class="material-title">«Как понимать свои эмоции?»</span>
+                    <a href="{{ url_for('articles3') }}" class="material-link">Читать →</a>
+                </li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

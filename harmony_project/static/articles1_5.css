@@ -1,0 +1,127 @@
+:root {
+    --bg-1: #f7faf6;
+    --bg-2: #edf6ee;
+    --bg-3: #e3efe4;
+    --green-soft: #edf5ee;
+    --green: #cfe4d0;
+    --green-strong: #7ea980;
+    --green-deep: #5d8c6a;
+    --text: #1f392b;
+    --muted: #5f7267;
+    --line: rgba(93, 140, 106, 0.18);
+    --shadow: 0 18px 38px rgba(93, 140, 106, 0.12);
+    --radius: 28px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #fbfdfb 0%, #edf7ee 35%, #e3efe4 100%);
+    color: var(--text);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+}
+
+.article-page {
+    width: min(980px, 100%);
+    padding: 32px 20px 60px;
+}
+
+.top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.back-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-button {
+    background: linear-gradient(135deg, var(--green), var(--green-strong));
+    color: white;
+    box-shadow: 0 12px 20px rgba(126, 169, 128, 0.18);
+}
+
+.secondary-button {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--line);
+    color: var(--green-deep);
+}
+
+.back-button:hover,
+.secondary-button:hover {
+    transform: translateY(-2px);
+}
+
+.article-header {
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--green-deep);
+}
+
+.article-header h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--text);
+}
+
+.article-content {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 28px 30px;
+    line-height: 1.9;
+}
+
+.article-content h2 {
+    margin: 26px 0 12px;
+    font-size: clamp(1.5rem, 2vw, 2.1rem);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: var(--text);
+}
+
+.article-content p {
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: 1.02rem;
+}
+
+@media (max-width: 768px) {
+    .article-page {
+        padding: 24px 16px 42px;
+    }
+
+    .article-content {
+        padding: 22px 18px 18px;
+    }
+}

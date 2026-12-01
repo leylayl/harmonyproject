@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практики для спокойствия</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='practics.css') }}">
+</head>
+<body>
+    <div class="practices-page">
+        <nav class="top-navigation">
+            <a href="{{ url_for('second') }}" class="back-button">← Назад</a>
+        </nav>
+
+        <header class="page-header">
+            <p class="eyebrow">Практические упражнения</p>
+            <h1>Практики для спокойствия</h1>
+            <p>Выбирай технику в зависимости от того, что происходит прямо сейчас.</p>
+        </header>
+
+        <main class="practices-grid">
+            <section class="practice-card">
+                <div class="practice-heading">
+                    <span class="practice-number">1</span>
+                    <h2>Квадратное дыхание</h2>
+                </div>
+
+                <p class="practice-description">
+                    Визуальный квадрат на экране расширяется и сжимается в ритме вдоха, задержки и выдоха.
+                </p>
+
+                <div class="breathing-box" id="breathingBox">
+                    <div class="breathing-circle">
+                        <span id="breathingText">Начать</span>
+                        <small id="breathingCount"></small>
+                    </div>
+                </div>
+
+                <div class="practice-actions">
+                    <button class="practice-button" id="breathingStart" type="button">Начать практику</button>
+                    <button class="practice-button secondary" id="breathingStop" type="button">Стоп</button>
+                </div>
+
+                <p class="practice-help">
+                    Помогает при панике перед экзаменом, сильной злости и учащённом сердцебиении.
+                </p>
+            </section>
+
+            <section class="practice-card">
+                <div class="practice-heading">
+                    <span class="practice-number">2</span>
+                    <h2>Заземление «5–4–3–2–1»</h2>
+                </div>
+
+                <p class="practice-description">
+                    Верни внимание к настоящему моменту через органы чувств.
+                </p>
+
+                <div class="grounding-list">
+                    <label>
+                        <span>5 вещей, которые ты видишь</span>
+                        <textarea rows="2" placeholder="Например: окно, чашка, лампа..."></textarea>
+                    </label>
+
+                    <label>
+                        <span>4 ощущения в теле</span>
+                        <textarea rows="2" placeholder="Например: опора стоп, ткань одежды..."></textarea>
+                    </label>
+
+                    <label>
+                        <span>3 звука, которые слышишь</span>
+                        <textarea rows="2" placeholder="Например: вентилятор, машин, птиц..."></textarea>
+                    </label>
+
+                    <label>
+                        <span>2 запаха, которые чувствуешь</span>
+                        <textarea rows="2" placeholder="Можно добавить приблизительные запахи"></textarea>
+                    </label>
+
+                    <label>
+                        <span>1 вкус во рту</span>
+                        <textarea rows="2" placeholder="Например: чай, кофе, нейтральность..."></textarea>
+                    </label>
+                </div>
+
+                <div class="practice-actions">
+                    <button class="practice-button clear-grounding" type="button">Очистить</button>
+                </div>
+
+                <p class="practice-help">
+                    Помогает при тревоге, навязчивых мыслях и ощущении потери контроля.
+                </p>
+            </section>
+
+            <section class="practice-card">
+                <div class="practice-heading">
+                    <span class="practice-number">3</span>
+                    <h2>Выгрузка мыслей</h2>
+                </div>
+
+                <p class="practice-description">
+                    Выпиши всё, что беспокоит. Текст удаляется с этой страницы и не отправляется на сервер.
+                </p>
+
+                <textarea class="thoughts-area" id="thoughtsArea" rows="9"
+                    placeholder="Напиши всё, что бесит или пугает..."></textarea>
+
+                <div class="practice-actions">
+                    <button class="practice-button danger" id="eraseThoughts" type="button">
+                        Стереть навсегда
+                    </button>
+                </div>
+
+                <p class="erase-message" id="eraseMessage" aria-live="polite"></p>
+
+                <p class="practice-help">
+                    Помогает при обиде, перегрузе перед сном и отсутствии возможности выговориться.
+                </p>
+            </section>
+
+            <section class="practice-card trainer-card">
+                <div class="practice-heading">
+                    <span class="practice-number">4</span>
+                    <h2>Факт или домысел?</h2>
+                </div>
+
+                <p class="practice-description">
+                    Проверим тревожную мысль и сделаем вывод спокойнее.
+                </p>
+
+                <div class="trainer-step">
+                    <label for="thought">1. Тревожная мысль</label>
+                    <input id="thought" type="text" placeholder="Например: Все считают меня странным">
+                </div>
+
+                <div class="trainer-step">
+                    <label for="evidence">2. Реальные доказательства</label>
+                    <textarea id="evidence" rows="3"
+                        placeholder="Что ты действительно знаешь и что могло сказаться на ситуации?"></textarea>
+                </div>
+
+                <div class="trainer-step">
+                    <label for="calmConclusion">3. Более спокойный вывод</label>
+                    <textarea id="calmConclusion" rows="3"
+                        placeholder="Например: Я не могу знать, что думают все люди..."></textarea>
+                </div>
+
+                <div class="practice-actions">
+                    <button class="practice-button" id="saveTrainer" type="button">Проверить мысль</button>
+                    <button class="practice-button secondary" id="clearTrainer" type="button">Очистить</button>
+                </div>
+
+                <p class="trainer-message" id="trainerMessage" aria-live="polite"></p>
+
+                <p class="practice-help">
+                    Помогает после переписок, общения в соцсетях или ссор.
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const breathingBox = document.getElementById("breathingBox");
+        const breathingText = document.getElementById("breathingText");
+        const breathingCount = document.getElementById("breathingCount");
+        const breathingStart = document.getElementById("breathingStart");
+        const breathingStop = document.getElementById("breathingStop");
+
+        let breathingTimer = null;
+        let phaseTimer = null;
+        let breathingRunning = false;
+        let phaseIndex = 0;
+
+        const breathingPhases = [
+            { text: "Вдох", className: "inhale", count: 4 },
+            { text: "Задержка", className: "hold", count: 4 },
+            { text: "Выдох", className: "exhale", count: 4 },
+            { text: "Задержка", className: "hold", count: 4 }
+        ];
+
+        function stopBreathing() {
+            breathingRunning = false;
+            clearInterval(breathingTimer);
+            clearTimeout(phaseTimer);
+            breathingBox.classList.remove("inhale", "hold", "exhale");
+            breathingText.textContent = "Начать";
+            breathingCount.textContent = "";
+        }
+
+        function runBreathingPhase() {
+            if (!breathingRunning) return;
+
+            const phase = breathingPhases[phaseIndex];
+            let count = phase.count;
+
+            breathingBox.classList.remove("inhale", "hold", "exhale");
+            void breathingBox.offsetWidth;
+            breathingBox.classList.add(phase.className);
+
+            breathingText.textContent = phase.text;
+            breathingCount.textContent = count;
+
+            clearInterval(breathingTimer);
+
+            breathingTimer = setInterval(() => {
+                count -= 1;
+                breathingCount.textContent = count > 0 ? count : "";
+
+                if (count <= 0) {
+                    clearInterval(breathingTimer);
+                }
+            }, 1000);
+
+            phaseTimer = setTimeout(() => {
+                phaseIndex = (phaseIndex + 1) % breathingPhases.length;
+                runBreathingPhase();
+            }, 4000);
+        }
+
+        breathingStart.addEventListener("click", () => {
+            if (breathingRunning) return;
+            breathingRunning = true;
+            phaseIndex = 0;
+            runBreathingPhase();
+        });
+
+        breathingStop.addEventListener("click", stopBreathing);
+
+        const groundingTextareas = document.querySelectorAll(".grounding-list textarea");
+
+        document.querySelector(".clear-grounding").addEventListener("click", () => {
+            groundingTextareas.forEach(textarea => {
+                textarea.value = "";
+            });
+        });
+
+        const thoughtsArea = document.getElementById("thoughtsArea");
+        const eraseThoughts = document.getElementById("eraseThoughts");
+        const eraseMessage = document.getElementById("eraseMessage");
+
+        eraseThoughts.addEventListener("click", () => {
+            if (!thoughtsArea.value.trim()) {
+                eraseMessage.textContent = "Нет текста для удаления.";
+                return;
+            }
+
+            thoughtsArea.value = "";
+            thoughtsArea.blur();
+            eraseMessage.textContent = "Всё выплеснутое здесь было удалено.";
+        });
+
+        const thought = document.getElementById("thought");
+        const evidence = document.getElementById("evidence");
+        const calmConclusion = document.getElementById("calmConclusion");
+        const trainerMessage = document.getElementById("trainerMessage");
+
+        document.getElementById("saveTrainer").addEventListener("click", () => {
+            if (!thought.value.trim() || !evidence.value.trim() || !calmConclusion.value.trim()) {
+                trainerMessage.textContent = "Заполни все три шага.";
+                return;
+            }
+
+            trainerMessage.textContent = "Замечательно. Теперь у этой мысли есть проверка и другой взгляд.";
+        });
+
+        document.getElementById("clearTrainer").addEventListener("click", () => {
+            thought.value = "";
+            evidence.value = "";
+            calmConclusion.value = "";
+            trainerMessage.textContent = "";
+            thought.focus();
+        });
+    </script>
+</body>
+</html>

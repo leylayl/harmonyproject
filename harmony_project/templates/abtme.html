@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне — Гармония с собой</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='abtme.css') }}">
+</head>
+<body>
+    <main class="about-page">
+        <nav class="top-navigation" aria-label="Навигация">
+            <a href="{{ url_for('home') }}" class="back-button">
+                ← Назад
+            </a>
+        </nav>
+
+        <section class="about-card">
+            <div class="photo-column">
+                <div class="photo-frame">
+                    <img
+                        src="{{ url_for('static', filename='images/about-me.jpg') }}"
+                        alt="Моя фотография"
+                        class="profile-photo"
+                    >
+                </div>
+            </div>
+
+            <div class="about-content">
+                <p class="eyebrow">Обо мне</p>
+                <h1>Меня зовут Лейла</h1>
+
+                <p class="intro">
+           Я решила создать этот сайт, чтобы помочь людям жить в гармонии со своей тревогой.         
+                </p>
+
+                <div class="info-block">
+                    <h2>Чем я занимаюсь</h2>
+                    <p>
+                        
+                    </p>
+                </div>
+
+               
+
+                <div class="about-actions">
+                    <a href="{{ url_for('second') }}" class="action-button">
+                        Перейти к разделам
+                    </a>
+                    <a href="{{ url_for('page3') }}" class="action-button secondary">
+                        Читать статьи
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
