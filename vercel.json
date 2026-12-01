@@ -1,15 +1,5 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "harmony_project/app.py",
-      "use": "@vercel/python"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/harmony_project/app.py"
-    }
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/harmony_project/api/app.py" }
   ]
 }
