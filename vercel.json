@@ -9,7 +9,7 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "harmony_project/app.py"
+      "dest": "/harmony_project/app.py"
     }
   ]
 }
